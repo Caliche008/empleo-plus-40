@@ -91,6 +91,9 @@ export async function solicitar<T>(
   ruta: string,
   opciones?: RequestInit,
 ): Promise<T> {
+  if (process.env.NEXT_PUBLIC_PREVIEW_LOCAL === "true") {
+    throw new ErrorApi("La vista de demostración no admite datos personales ni llamadas a la API.", 503);
+  }
   let respuesta: Response;
   try {
     respuesta = await fetch(`${BASE}${ruta}`, opciones);
